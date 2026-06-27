@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下層ページテンプレート｜ミツクル</title>
+<meta name="description" content="トップページのデザインシステムを引き継いだ下層ページの汎用テンプレート。見出し・本文・カード・サイドバーを差し替えて利用します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* page-local: 2-column body + sticky sidebar (template only) */
+  .sub-grid { display: grid; grid-template-columns: 1.6fr 0.9fr; gap: 56px; align-items: start; }
+  .prose-eyebrow { font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: 0.08em; margin-bottom: 12px; }
+  .prose h2 { font-size: 27px; font-weight: 900; line-height: 1.5; margin: 0 0 20px; }
+  .prose p { font-size: 15.5px; color: #4B5563; line-height: 1.95; margin: 0 0 22px; }
+  .prose a.inline { color: var(--green-deep); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid #C9E3A6; transition: border-color .18s ease; }
+  .prose a.inline:hover { border-color: var(--green); }
+  .prose h3 { font-size: 19px; font-weight: 700; line-height: 1.5; margin: 18px 0 18px; padding-left: 14px; border-left: 4px solid var(--green); }
+  .check-list { list-style: none; margin: 0 0 44px; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #4B5563; line-height: 1.85; }
+  .check-list .ck { flex: none; margin-top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--green-pale); color: var(--green-deep); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; }
+  .tpl-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .tpl-card { padding: 30px 28px; }
+  .tpl-card h4 { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 10px; }
+  .tpl-card p { font-size: 14px; color: var(--muted); line-height: 1.85; margin: 0; }
+  .sidebar { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 22px; }
+  .toc { background: var(--green-pale-3); border: 1px solid #EAEFE0; border-radius: 18px; padding: 28px 26px; }
+  .toc__title { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 16px; }
+  .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .toc a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color .18s ease; }
+  .toc a:hover { color: var(--green); }
+  .side-cta { position: relative; overflow: hidden; background: linear-gradient(135deg, #7CB342 0%, #5F9233 100%); border-radius: 18px; padding: 30px 28px; box-shadow: 0 14px 34px rgba(104,154,56,0.30); }
+  .side-cta .blob { position: absolute; top: -50px; right: -30px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.10); pointer-events: none; }
+  .side-cta p { position: relative; z-index: 1; font-size: 17px; font-weight: 900; line-height: 1.6; color: #fff; margin: 0 0 18px; }
+  .side-cta a { position: relative; z-index: 1; font-size: 14px; padding: 12px 24px; }
+  .page-band__badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--green-text); font-size: 12.5px; font-weight: 700; padding: 7px 15px; border-radius: 9999px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(104,154,56,0.10); }
+  .page-band__badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .page-band--soft { background: var(--green-pale); }
+  .page-band--soft .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .page-band--soft .blob-1 { top: -90px; right: -50px; width: 280px; height: 280px; background: rgba(124,179,66,0.10); }
+  .page-band--soft .blob-2 { bottom: -110px; right: 160px; width: 200px; height: 200px; background: rgba(124,179,66,0.07); }
+  .page-band--soft .blob-3 { bottom: -70px; left: -40px; width: 170px; height: 170px; border: 1.5px solid rgba(124,179,66,0.16); }
+  @media (max-width: 880px) { .sub-grid { grid-template-columns: 1fr; gap: 40px; } .sidebar { position: static; } }
+  @media (max-width: 560px) { .tpl-cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/logo.png" alt="ミツクル — 見積りと制作依頼をワンストップで">
+    </a>
+    <nav class="gnav">
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+    <div class="gnav-actions">
+      <a href="#" class="link-login">ログイン</a>
+      <a href="hearing.html" class="btn btn-primary">無料で始める</a>
+    </div>
+    <button type="button" class="gnav-burger" data-burger aria-label="メニューを開く" aria-expanded="false">
+      <span class="gnav-burger__box"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+  <div class="gnav-mobile">
+    <nav>
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+      <a href="#" class="is-login">ログイン</a>
+      <a href="hearing.html" class="is-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ページヘッダー（タイトル + パンくず）============ -->
+<section class="page-band page-band--soft">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <div class="page-band__inner">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">ホーム</a>
+      <span class="sep">›</span>
+      <span class="current">○○</span>
+    </nav>
+    <span class="page-band__badge"><span class="dot"></span>○○○○○○</span>
+    <h1 class="page-band__title">○○ページ</h1>
+    <p class="page-band__lead">このページの概要をここに記載します。トップページのデザインシステムをそのまま引き継いだ下層ページのテンプレートです。見出し・本文・カードなどの要素を差し替えてご利用ください。</p>
+  </div>
+</section>
+
+<!-- ============ 本文 ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="sub-grid">
+
+      <div class="prose">
+        <div class="prose-eyebrow">SECTION</div>
+        <h2>見出しがここに入ります</h2>
+        <p>本文のテキストがここに入ります。トップページと同じ余白・行間・配色を用いることで、サイト全体で一貫した体験を提供します。実際のコンテンツに合わせて、文章量や構成を調整してください。</p>
+        <p>段落を重ねる場合も、読みやすさを保つために十分な行間と余白を確保します。リンクは<a href="#" class="inline">このように</a>表現します。</p>
+
+        <h3>ポイント</h3>
+        <ul class="check-list">
+          <li><span class="ck">✓</span><span>項目の内容をここに記載します。やわらかい印象を保ちながら要点を伝えます。</span></li>
+          <li><span class="ck">✓</span><span>2つ目の項目。リスト形式で要点を整理して伝えられます。</span></li>
+          <li><span class="ck">✓</span><span>3つ目の項目。必要に応じて増減してください。</span></li>
+        </ul>
+
+        <div class="tpl-cards">
+          <div class="card card--lift tpl-card">
+            <div class="icon-circle icon-circle--48" style="margin-bottom:18px;">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 13 13 8.5 15.5 11 11"></polygon></svg>
+            </div>
+            <h4>カード見出し</h4>
+            <p>カードの説明文がここに入ります。トップページと同じ角丸とやわらかい影で統一します。</p>
+          </div>
+          <div class="card card--lift tpl-card">
+            <div class="icon-circle icon-circle--48" style="margin-bottom:18px;">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
+            </div>
+            <h4>カード見出し</h4>
+            <p>2つ目のカード。並べて比較・紹介したい要素に使います。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="toc">
+          <div class="toc__title">目次</div>
+          <ul>
+            <li><a href="#">見出しがここに入ります</a></li>
+            <li><a href="#">ポイント</a></li>
+            <li><a href="#">関連カード</a></li>
+          </ul>
+        </div>
+        <div class="side-cta">
+          <span class="blob"></span>
+          <p>まずは、<br>ヒアリングから。</p>
+          <a href="hearing.html" class="btn btn-white-sm">無料で相談する
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 末尾CTA ============ -->
+<section class="final-cta">
+  <span class="deco deco-1"></span>
+  <span class="deco deco-2"></span>
+  <span class="deco deco-3"></span>
+  <div class="final-cta__inner">
+    <h2>まずは、ヒアリングから。</h2>
+    <p class="final-cta__lead">3分のシート記入で、提案・見積もり・面談まで。<br>発注するかどうかは、話してから決めて大丈夫です。</p>
+    <a href="hearing.html" class="btn btn-white">無料でヒアリングを始める
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <img src="assets/logo.png" alt="ミツクル">
+        <p>曖昧な要望から、最適なWeb制作パートナーを見つけるヒアリング型マッチングサービス。</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="index.html#challenges">特長</a></li>
+            <li><a href="index.html#make">作れるもの</a></li>
+            <li><a href="index.html#why">選ばれる理由</a></li>
+            <li><a href="index.html#how">使い方の流れ</a></li>
+            <li><a href="cases.html">事例</a></li>
+            <li><a href="index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 ミツクル</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

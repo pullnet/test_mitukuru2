@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミツクルとは｜「みつける→つくる→試す」をひとつのサービスで</title>
+<meta name="description" content="ミツクルは、曖昧な要望から最適なWeb制作のかたちを見つけるヒアリング型サービス。質問に答えるだけで、企画・費用・担当者まで一度にそろい、つくって試すまでをまるごと支援します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* ---- ページ固有スタイル（about）---- */
+  .about-overview { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .about-overview__eyebrow { font-size: 13px; font-weight: 700; color: #7CB342; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .about-overview h2 { font-size: 32px; font-weight: 900; line-height: 1.5; margin: 0 0 24px; }
+  .about-overview p { font-size: 16px; color: #4B5563; line-height: 1.95; margin: 0; }
+  .about-overview__art img { width: 100%; height: auto; display: block; }
+
+  .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .value-card { position: relative; overflow: hidden; background: #ffffff; border-radius: 18px; padding: 40px 32px 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: box-shadow .28s ease, transform .28s ease; }
+  .value-card:hover { box-shadow: 0 16px 36px rgba(124,179,66,0.20); transform: translateY(-4px); }
+  .value-card__bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #7CB342 0%, #A8D26C 100%); }
+  .value-card__head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .value-card__icon { flex: none; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #8FC74F 0%, #689A38 100%); box-shadow: 0 5px 12px rgba(104,154,56,0.30); display: flex; align-items: center; justify-content: center; }
+  .value-card__head h3 { font-size: 20px; font-weight: 900; margin: 0; }
+  .value-card p { font-size: 14.5px; color: #6B7280; line-height: 1.9; margin: 0; }
+
+  .foryou-list { display: flex; flex-direction: column; gap: 16px; }
+  .foryou-item { display: flex; align-items: center; gap: 18px; background: #FAFBF7; border: 1px solid #EAEFE0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 2px 10px rgba(104,154,56,0.06); }
+  .foryou-item__check { flex: none; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #8FC74F 0%, #689A38 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; box-shadow: 0 4px 10px rgba(104,154,56,0.30); }
+  .foryou-item span:last-child { font-size: 16.5px; font-weight: 700; color: #2B2B2B; line-height: 1.6; }
+
+  @media (max-width: 880px) {
+    .about-overview { grid-template-columns: 1fr; gap: 40px; }
+    .value-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER（グローバルナビ）============ -->
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/logo.png" alt="ミツクル — 見積りと制作依頼をワンストップで">
+    </a>
+
+    <nav class="gnav">
+      <a href="about.html" class="is-active">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+
+    <div class="gnav-actions">
+      <a href="#" class="link-login">ログイン</a>
+      <a href="hearing.html" class="btn btn-primary">無料で始める</a>
+    </div>
+
+    <button type="button" class="gnav-burger" data-burger aria-label="メニューを開く" aria-expanded="false">
+      <span class="gnav-burger__box"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="gnav-mobile">
+    <nav>
+      <a href="about.html" class="is-active">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+      <a href="#" class="is-login">ログイン</a>
+      <a href="hearing.html" class="is-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ページヘッダー（タイトル + パンくず）============ -->
+<section class="page-band">
+  <div class="page-band__inner">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">ホーム</a>
+      <span class="sep">›</span>
+      <span class="current">ミツクルとは</span>
+    </nav>
+    <h1 class="page-band__title">ミツクルとは</h1>
+    <p class="page-band__lead">曖昧な要望から、最適なWeb制作のかたちを見つけるヒアリング型サービスです。</p>
+  </div>
+</section>
+
+<!-- ============ 概要 ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="about-overview">
+      <div>
+        <div class="about-overview__eyebrow">OVERVIEW</div>
+        <h2>「やりたい」を、<br>頼めるかたちに。</h2>
+        <p>要件が固まっていなくても大丈夫。質問に答えていくだけで、企画・費用・担当者まで一度にそろい、すぐに動き出せます。</p>
+      </div>
+      <div class="about-overview__art">
+        <img src="assets/hero-illustration-trim.png" alt="ヒアリングシートを囲んでパートナーと協業し、成果物につなげていく様子">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 思想 ============ -->
+<section class="section section--pale-soft">
+  <div class="container">
+    <div class="value-banner">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+      <div class="value-banner__body">
+        <div class="value-banner__label">わたしたちの考え方</div>
+        <p>「みつける → つくる → 試す」を<br>ひとつのサービスで、まるごと。</p>
+        <p style="font-size:16px; font-weight:400; line-height:1.95; color:rgba(255,255,255,0.92); margin:18px 0 0;">作って終わりにしない。施策を見つけ、形にし、小さく試して改善する——その一連の流れに、いつでも伴走します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 提供価値（3つの価値）============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">VALUE</div>
+      <h2 class="section-title">ミツクルが提供する、3つの価値</h2>
+    </div>
+    <div class="value-grid">
+
+      <!-- みつける -->
+      <div class="value-card">
+        <div class="value-card__bar"></div>
+        <div class="value-card__head">
+          <div class="value-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+          </div>
+          <h3>みつける</h3>
+        </div>
+        <p>質問に答えるだけで、やるべき施策と全体像が見える。</p>
+      </div>
+
+      <!-- つくる -->
+      <div class="value-card">
+        <div class="value-card__bar"></div>
+        <div class="value-card__head">
+          <div class="value-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5 L20.5 9.5 L9 21 L3 21 L3 15 Z"></path><line x1="12" y1="6" x2="18" y2="12"></line></svg>
+          </div>
+          <h3>つくる</h3>
+        </div>
+        <p>最適なパートナーと、無理のない進め方で形にする。</p>
+      </div>
+
+      <!-- 試す -->
+      <div class="value-card">
+        <div class="value-card__bar"></div>
+        <div class="value-card__head">
+          <div class="value-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
+          </div>
+          <h3>試す</h3>
+        </div>
+        <p>小さく出して反応を見ながら、改善していける。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 流れ ============ -->
+<section class="section section--pale">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2 class="section-title">動き出すまでの流れ</h2>
+      <p class="lead">4つのステップで、曖昧な状態から納得の発注まで。</p>
+    </div>
+
+    <div class="flowgrid">
+      <div class="flowrow">
+
+        <div class="step">
+          <div class="step__head">
+            <div class="step__num">STEP 01</div>
+            <h3>ヒアリングシートに記入</h3>
+          </div>
+          <div class="step__img"><img src="assets/step-01.png" alt="タブレットにペンでヒアリングシートを記入するイメージ"></div>
+          <p>簡単な質問に答えるだけ。専門知識は要りません。</p>
+        </div>
+
+        <div class="arrow" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+        </div>
+
+        <div class="step">
+          <div class="step__head">
+            <div class="step__num">STEP 02</div>
+            <h3>提案と見積もりが届く</h3>
+          </div>
+          <div class="step__img"><img src="assets/step-02.png" alt="提案画面と見積金額が表示されたイメージ"></div>
+          <p>あなたの要望をプロが整理し、方向性と概算を提示。</p>
+        </div>
+
+      </div>
+
+      <div class="flowdown" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"></line><polyline points="6 13 12 19 18 13"></polyline></svg>
+      </div>
+
+      <div class="flowrow">
+
+        <div class="step">
+          <div class="step__head">
+            <div class="step__num">STEP 03</div>
+            <h3>担当・パートナーと面談</h3>
+          </div>
+          <div class="step__img"><img src="assets/step-03.png" alt="ビデオ通話で面談しているイメージ"></div>
+          <p>担当スタッフや外部パートナーとオンラインで直接相談。</p>
+        </div>
+
+        <div class="arrow" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+        </div>
+
+        <div class="step">
+          <div class="step__head">
+            <div class="step__num">STEP 04</div>
+            <h3>具体的なイメージで発注</h3>
+          </div>
+          <div class="step__img"><img src="assets/step-04.png" alt="2人で完成イメージを確認しているイメージ"></div>
+          <p>納得できるイメージが固まってからスタートできます。</p>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="flow-note">ヒアリング・提案・お見積もりはすべて無料です。</p>
+  </div>
+</section>
+
+<!-- ============ こんな方へ（チェックリスト）============ -->
+<section class="section section--white">
+  <div class="container-narrow">
+    <div class="section-head">
+      <div class="eyebrow">FOR YOU</div>
+      <h2 class="section-title">こんな方へ</h2>
+    </div>
+    <div class="foryou-list">
+      <div class="foryou-item">
+        <span class="foryou-item__check">✓</span>
+        <span>何から手をつければいいか分からない</span>
+      </div>
+      <div class="foryou-item">
+        <span class="foryou-item__check">✓</span>
+        <span>制作会社選びで失敗したくない</span>
+      </div>
+      <div class="foryou-item">
+        <span class="foryou-item__check">✓</span>
+        <span>費用感が分からない</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 末尾CTA ============ -->
+<section class="final-cta">
+  <span class="deco deco-1"></span>
+  <span class="deco deco-2"></span>
+  <span class="deco deco-3"></span>
+  <div class="final-cta__inner">
+    <h2>まずは、ヒアリングから。</h2>
+    <p class="final-cta__lead">3分のシート記入で、提案・見積もり・面談まで。<br>発注するかどうかは、話してから決めて大丈夫です。</p>
+    <a href="hearing.html" class="btn btn-white">無料で始める
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+    </a>
+    <p class="final-cta__note">ヒアリング・提案・お見積もりはすべて無料です</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <img src="assets/logo.png" alt="ミツクル">
+        <p>曖昧な要望から、最適なWeb制作パートナーを見つけるヒアリング型マッチングサービス。</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="index.html#challenges">特長</a></li>
+            <li><a href="index.html#make">作れるもの</a></li>
+            <li><a href="index.html#why">選ばれる理由</a></li>
+            <li><a href="index.html#how">使い方の流れ</a></li>
+            <li><a href="cases.html">事例</a></li>
+            <li><a href="index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-copy">© 2026 ミツクル</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

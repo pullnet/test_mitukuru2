@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヒアリングシート｜ミツクル｜質問に答えるだけで、やりたいことが整理できる</title>
+<meta name="description" content="ミツクルのヒアリングシート。質問に答えていくだけで、やりたいことが整理できます。WEBサイト・ECサイト・ランディングページ・SNS運営・動画など、カテゴリ別の質問に回答して、提案とお見積もりを無料で受け取れます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* ===== ヒアリングシート：ページ固有のスタイル ===== */
+  .hearing-form { max-width: 720px; margin: 0 auto; }
+
+  /* STEP 0 カテゴリ選択ラベル */
+  .cat-pick { max-width: 720px; margin: 0 auto 28px; }
+  .cat-pick__label { font-size: 13px; font-weight: 700; color: var(--green-text); margin-bottom: 14px; }
+
+  /* 進捗ステップ：中央寄せ＋幅制限 */
+  .hearing-progress { max-width: 720px; margin: 0 auto 32px; }
+
+  /* STEP 2 見出しのカテゴリピル */
+  .cat-pill { display: inline-block; font-size: 12px; font-weight: 700; color: var(--green-text); background: var(--green-pale); border-radius: 9999px; padding: 4px 12px; }
+  .form-section-note { font-size: 13px; color: var(--muted-2); margin: -12px 0 24px; padding-left: 46px; }
+
+  .choice--full { grid-column: 1 / -1; }
+  .choice--agree { align-items: flex-start; }
+  .choice--agree input { margin-top: 3px; }
+  .choice--agree a { color: var(--green-text); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid #C9E3A6; }
+
+  .btn-submit--wide { width: 100%; max-width: 420px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .form-foot-note { font-size: 12.5px; color: var(--muted-2); margin: 18px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER（グローバルナビ）============ -->
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/logo.png" alt="ミツクル — 見積りと制作依頼をワンストップで">
+    </a>
+
+    <nav class="gnav">
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+
+    <div class="gnav-actions">
+      <a href="#" class="link-login">ログイン</a>
+      <a href="hearing.html" class="btn btn-primary">無料で始める</a>
+    </div>
+
+    <button type="button" class="gnav-burger" data-burger aria-label="メニューを開く" aria-expanded="false">
+      <span class="gnav-burger__box"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="gnav-mobile">
+    <nav>
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+      <a href="#" class="is-login">ログイン</a>
+      <a href="hearing.html" class="is-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ページバンド（タイトル + パンくず）============ -->
+<section class="page-band">
+  <div class="page-band__inner">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">ホーム</a>
+      <span class="sep">&gt;</span>
+      <span class="current">ヒアリングシート</span>
+    </nav>
+    <div class="eyebrow">HEARING SHEET</div>
+    <h1 class="page-band__title">ヒアリングシート</h1>
+    <p class="page-band__lead">質問に答えていくだけで、やりたいことが整理できます。3分ほどで完了します。</p>
+  </div>
+</section>
+
+<!-- ============ フォーム本体 ============ -->
+<section class="section section--pale-soft" data-tabs-scope>
+  <div class="container">
+
+    <!-- STEP 0: カテゴリ選択タブ -->
+    <div class="cat-pick">
+      <div class="cat-pick__label">制作・運営したいものを選んでください</div>
+      <div class="tabs" data-tabs>
+        <button type="button" class="tab is-active" data-tab="web">WEBサイト</button>
+        <button type="button" class="tab" data-tab="ec">ECサイト</button>
+        <button type="button" class="tab" data-tab="lp">ランディングページ</button>
+        <button type="button" class="tab" data-tab="sns">SNS運営</button>
+        <button type="button" class="tab" data-tab="movie">動画</button>
+      </div>
+    </div>
+
+    <!-- 進捗ステップ -->
+    <div class="hearing-progress">
+      <div class="progress">
+        <div class="progress__step is-active"><span class="dot">1</span>基本情報</div>
+        <span class="progress__line"></span>
+        <div class="progress__step"><span class="dot">2</span>詳細</div>
+        <span class="progress__line"></span>
+        <div class="progress__step"><span class="dot">3</span>ご連絡先</div>
+      </div>
+    </div>
+
+    <form class="form-card hearing-form" data-demo>
+
+      <!-- ===== STEP 1: 基本情報（共通） ===== -->
+      <div class="form-section-head">
+        <span class="n">1</span>
+        <h3>基本情報</h3>
+      </div>
+
+      <div class="field">
+        <label class="field-label">事業内容・サービス概要<span class="req-badge">必須</span></label>
+        <textarea class="textarea" name="business" required placeholder="どんな事業・サービスを展開されているか、概要をお書きください。"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">ターゲット顧客<span class="req-badge">必須</span></label>
+        <textarea class="textarea" name="target" required placeholder="主にどんなお客様に向けたものか（年代・業種・地域など）。"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">今回の目的<span class="req-badge">必須</span><span class="opt-badge">複数選択可</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="goal" value="sales"> 売上UP</label>
+          <label class="choice"><input type="checkbox" name="goal" value="inquiry"> 問い合わせ増</label>
+          <label class="choice"><input type="checkbox" name="goal" value="awareness"> 認知拡大</label>
+          <label class="choice"><input type="checkbox" name="goal" value="recruit"> 採用</label>
+          <label class="choice choice--full"><input type="checkbox" name="goal" value="other"> その他</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">現在の課題<span class="req-badge">必須</span></label>
+        <textarea class="textarea" name="issue" required placeholder="いま困っていること・うまくいっていないことなど。"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label">ご予算の目安<span class="req-badge">必須</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="budget" value="u30" required> 〜30万円</label>
+          <label class="choice"><input type="radio" name="budget" value="30-100"> 30〜100万円</label>
+          <label class="choice"><input type="radio" name="budget" value="100-300"> 100〜300万円</label>
+          <label class="choice"><input type="radio" name="budget" value="o300"> 300万円〜</label>
+          <label class="choice"><input type="radio" name="budget" value="tbd"> 未定</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">希望時期<span class="req-badge">必須</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="timing" value="1m" required> 1ヶ月以内</label>
+          <label class="choice"><input type="radio" name="timing" value="3m"> 3ヶ月以内</label>
+          <label class="choice"><input type="radio" name="timing" value="6m"> 半年以内</label>
+          <label class="choice"><input type="radio" name="timing" value="tbd"> 未定</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">参考サイト・イメージURL<span class="opt-badge">任意</span></label>
+        <input class="input" type="text" name="reference" placeholder="https://　複数ある場合は改行・カンマ区切りで">
+      </div>
+
+      <hr class="form-divider">
+
+      <!-- ===== STEP 2: 詳細（カテゴリ別） ===== -->
+      <div class="form-section-head">
+        <span class="n">2</span>
+        <h3>詳細</h3>
+        <span class="cat-pill" data-cat-pill>WEBサイト</span>
+      </div>
+      <p class="form-section-note">選択中のカテゴリに応じた質問が表示されます。</p>
+
+      <!-- 詳細：WEBサイト -->
+      <div data-panel="web">
+        <div class="field">
+          <label class="field-label">制作の種類</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="worktype" value="new"> 新規制作</label>
+            <label class="choice"><input type="radio" name="worktype" value="renewal"> リニューアル</label>
+            <label class="choice"><input type="radio" name="worktype" value="partial"> 一部改修</label>
+            <label class="choice"><input type="radio" name="worktype" value="maintain"> 運用・保守のみ</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">サイトの種類<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="sitetype" value="corp"> コーポレート</label>
+            <label class="choice"><input type="checkbox" name="sitetype" value="service"> サービス紹介</label>
+            <label class="choice"><input type="checkbox" name="sitetype" value="recruit"> 採用</label>
+            <label class="choice"><input type="checkbox" name="sitetype" value="media"> オウンドメディア</label>
+            <label class="choice choice--full"><input type="checkbox" name="sitetype" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">想定ページ数</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="pages" value="1-5"> 1〜5</label>
+            <label class="choice"><input type="radio" name="pages" value="6-15"> 6〜15</label>
+            <label class="choice"><input type="radio" name="pages" value="16-30"> 16〜30</label>
+            <label class="choice"><input type="radio" name="pages" value="31+"> 31以上</label>
+            <label class="choice"><input type="radio" name="pages" value="unknown"> わからない</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">必要な機能<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="feature" value="form"> 問い合わせフォーム</label>
+            <label class="choice"><input type="checkbox" name="feature" value="blog"> ブログ・お知らせ</label>
+            <label class="choice"><input type="checkbox" name="feature" value="i18n"> 多言語</label>
+            <label class="choice"><input type="checkbox" name="feature" value="member"> 会員機能</label>
+            <label class="choice"><input type="checkbox" name="feature" value="booking"> 予約</label>
+            <label class="choice"><input type="checkbox" name="feature" value="search"> 検索</label>
+            <label class="choice choice--full"><input type="checkbox" name="feature" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">現在のサイトURL<span class="opt-badge">任意</span></label>
+          <input class="input" type="url" name="current_url" placeholder="https://">
+        </div>
+        <div class="field">
+          <label class="field-label">CMSの希望</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="cms" value="wp"> WordPress</label>
+            <label class="choice"><input type="radio" name="cms" value="other"> その他指定あり</label>
+            <label class="choice"><input type="radio" name="cms" value="any"> おまかせ</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">公開後の運用</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="ops" value="self"> 自社で運用</label>
+            <label class="choice"><input type="radio" name="ops" value="outsource"> 運用も依頼したい</label>
+            <label class="choice"><input type="radio" name="ops" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">写真・原稿の準備状況</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="materials" value="ready"> 用意できる</label>
+            <label class="choice"><input type="radio" name="materials" value="partial"> 一部必要</label>
+            <label class="choice"><input type="radio" name="materials" value="all"> すべて依頼したい</label>
+          </div>
+        </div>
+      </div>
+      <!-- /詳細：WEBサイト -->
+
+      <!-- 詳細：ECサイト -->
+      <div data-panel="ec" style="display:none">
+        <div class="field">
+          <label class="field-label">制作の種類</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="ec_worktype" value="new"> 新規構築</label>
+            <label class="choice"><input type="radio" name="ec_worktype" value="renewal"> リニューアル</label>
+            <label class="choice"><input type="radio" name="ec_worktype" value="ops"> 運用・改善のみ</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">取扱商品ジャンル</label>
+          <input class="input" type="text" name="ec_genre" placeholder="例：和菓子、アパレル、化粧品など">
+        </div>
+        <div class="field">
+          <label class="field-label">想定商品点数</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="ec_items" value="u50"> 〜50</label>
+            <label class="choice"><input type="radio" name="ec_items" value="50-500"> 50〜500</label>
+            <label class="choice"><input type="radio" name="ec_items" value="500-5000"> 500〜5000</label>
+            <label class="choice"><input type="radio" name="ec_items" value="o5000"> 5000以上</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">希望プラットフォーム</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="ec_platform" value="shopify"> Shopify</label>
+            <label class="choice"><input type="radio" name="ec_platform" value="mall"> 楽天・Amazon等モール</label>
+            <label class="choice"><input type="radio" name="ec_platform" value="own"> 自社EC（WordPress等）</label>
+            <label class="choice"><input type="radio" name="ec_platform" value="any"> おまかせ</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">必要な機能<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="ec_feature" value="subscription"> 定期購入</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="rank"> 会員ランク</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="coupon"> クーポン</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="review"> レビュー</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="stock"> 在庫連携</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="i18n"> 多言語</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="line"> LINE連携</label>
+            <label class="choice"><input type="checkbox" name="ec_feature" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">既存の販売チャネル<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="ec_channel" value="own"> 自社EC</label>
+            <label class="choice"><input type="checkbox" name="ec_channel" value="mall"> モール</label>
+            <label class="choice"><input type="checkbox" name="ec_channel" value="store"> 実店舗</label>
+            <label class="choice"><input type="checkbox" name="ec_channel" value="sns"> SNS販売</label>
+            <label class="choice choice--full"><input type="checkbox" name="ec_channel" value="none"> なし</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">月間の想定売上・受注規模</label>
+          <input class="input" type="text" name="ec_scale" placeholder="例：月商100万円 / 月間300件 など">
+        </div>
+        <div class="field">
+          <label class="field-label">物流・在庫の状況</label>
+          <textarea class="textarea" name="ec_logistics" placeholder="在庫の保管場所、発送方法、外部委託の有無などをお書きください。"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">写真・商品データの準備状況</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="ec_materials" value="ready"> 用意できる</label>
+            <label class="choice"><input type="radio" name="ec_materials" value="partial"> 一部必要</label>
+            <label class="choice"><input type="radio" name="ec_materials" value="all"> すべて依頼したい</label>
+          </div>
+        </div>
+      </div>
+      <!-- /詳細：ECサイト -->
+
+      <!-- 詳細：ランディングページ -->
+      <div data-panel="lp" style="display:none">
+        <div class="field">
+          <label class="field-label">LPの目的</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="lp_goal" value="purchase"> 商品購入</label>
+            <label class="choice"><input type="radio" name="lp_goal" value="document"> 資料請求</label>
+            <label class="choice"><input type="radio" name="lp_goal" value="inquiry"> 問い合わせ</label>
+            <label class="choice"><input type="radio" name="lp_goal" value="event"> セミナー・イベント集客</label>
+            <label class="choice choice--full"><input type="radio" name="lp_goal" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">訴求する商品・サービス</label>
+          <textarea class="textarea" name="lp_product" placeholder="LPで訴求したい商品・サービスの内容をお書きください。"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label">想定の流入元<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="lp_source" value="listing"> リスティング広告</label>
+            <label class="choice"><input type="checkbox" name="lp_source" value="snsad"> SNS広告</label>
+            <label class="choice"><input type="checkbox" name="lp_source" value="snspost"> SNS投稿</label>
+            <label class="choice"><input type="checkbox" name="lp_source" value="mail"> メール</label>
+            <label class="choice"><input type="checkbox" name="lp_source" value="organic"> オーガニック検索</label>
+            <label class="choice"><input type="checkbox" name="lp_source" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">ゴール（CV）の定義</label>
+          <input class="input" type="text" name="lp_cv" placeholder="例：フォーム送信、購入完了、電話発信 など">
+        </div>
+        <div class="field">
+          <label class="field-label">ページ数・構成</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="lp_structure" value="single"> 1ページ完結</label>
+            <label class="choice"><input type="radio" name="lp_structure" value="abtest"> 複数パターン（ABテスト）</label>
+            <label class="choice"><input type="radio" name="lp_structure" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">既存LPの有無</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="lp_existing" value="yes"> あり（URL記入）</label>
+            <label class="choice"><input type="radio" name="lp_existing" value="no"> なし</label>
+          </div>
+          <input class="input" type="url" name="lp_existing_url" placeholder="https://（ありの場合）" style="margin-top: 12px;">
+        </div>
+        <div class="field">
+          <label class="field-label">広告運用も依頼したいか</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="lp_ad" value="outsource"> 依頼したい</label>
+            <label class="choice"><input type="radio" name="lp_ad" value="self"> 自社で運用</label>
+            <label class="choice"><input type="radio" name="lp_ad" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">原稿・素材の準備状況</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="lp_materials" value="ready"> 用意できる</label>
+            <label class="choice"><input type="radio" name="lp_materials" value="partial"> 一部必要</label>
+            <label class="choice"><input type="radio" name="lp_materials" value="all"> すべて依頼したい</label>
+          </div>
+        </div>
+      </div>
+      <!-- /詳細：ランディングページ -->
+
+      <!-- 詳細：SNS運営 -->
+      <div data-panel="sns" style="display:none">
+        <div class="field">
+          <label class="field-label">対象プラットフォーム<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="sns_platform" value="instagram"> Instagram</label>
+            <label class="choice"><input type="checkbox" name="sns_platform" value="x"> X(Twitter)</label>
+            <label class="choice"><input type="checkbox" name="sns_platform" value="facebook"> Facebook</label>
+            <label class="choice"><input type="checkbox" name="sns_platform" value="tiktok"> TikTok</label>
+            <label class="choice"><input type="checkbox" name="sns_platform" value="youtube"> YouTube</label>
+            <label class="choice"><input type="checkbox" name="sns_platform" value="line"> LINE</label>
+            <label class="choice choice--full"><input type="checkbox" name="sns_platform" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">現在の運用状況</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="sns_status" value="none"> 未開設</label>
+            <label class="choice"><input type="radio" name="sns_status" value="active"> 開設済み・運用中</label>
+            <label class="choice"><input type="radio" name="sns_status" value="stalled"> 開設済み・停滞中</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">依頼したい範囲<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="sns_scope" value="strategy"> 戦略設計</label>
+            <label class="choice"><input type="checkbox" name="sns_scope" value="planning"> 投稿企画</label>
+            <label class="choice"><input type="checkbox" name="sns_scope" value="creative"> 制作（画像・動画）</label>
+            <label class="choice"><input type="checkbox" name="sns_scope" value="posting"> 投稿代行</label>
+            <label class="choice"><input type="checkbox" name="sns_scope" value="ad"> 広告運用</label>
+            <label class="choice"><input type="checkbox" name="sns_scope" value="report"> 分析レポート</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">発信の目的<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="sns_purpose" value="awareness"> 認知拡大</label>
+            <label class="choice"><input type="checkbox" name="sns_purpose" value="fan"> ファン獲得</label>
+            <label class="choice"><input type="checkbox" name="sns_purpose" value="traffic"> 集客・送客</label>
+            <label class="choice"><input type="checkbox" name="sns_purpose" value="recruit"> 採用</label>
+            <label class="choice choice--full"><input type="checkbox" name="sns_purpose" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">現在のアカウント</label>
+          <input class="input" type="text" name="sns_account" placeholder="URL または ＠ID（複数ある場合は改行・カンマ区切りで）">
+        </div>
+        <div class="field">
+          <label class="field-label">投稿頻度の希望</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="sns_freq" value="1-2"> 週1〜2</label>
+            <label class="choice"><input type="radio" name="sns_freq" value="3-5"> 週3〜5</label>
+            <label class="choice"><input type="radio" name="sns_freq" value="daily"> 毎日</label>
+            <label class="choice"><input type="radio" name="sns_freq" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">既存の素材・ブランドガイドの有無</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="sns_assets" value="yes"> あり</label>
+            <label class="choice"><input type="radio" name="sns_assets" value="partial"> 一部</label>
+            <label class="choice"><input type="radio" name="sns_assets" value="no"> なし</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">競合・参考アカウント</label>
+          <input class="input" type="text" name="sns_reference" placeholder="参考にしたいアカウントのURL／＠IDなど">
+        </div>
+      </div>
+      <!-- /詳細：SNS運営 -->
+
+      <!-- 詳細：動画 -->
+      <div data-panel="movie" style="display:none">
+        <div class="field">
+          <label class="field-label">動画の種類<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="movie_type" value="service"> サービス紹介</label>
+            <label class="choice"><input type="checkbox" name="movie_type" value="product"> 商品PR</label>
+            <label class="choice"><input type="checkbox" name="movie_type" value="recruit"> 採用</label>
+            <label class="choice"><input type="checkbox" name="movie_type" value="seminar"> セミナー・研修</label>
+            <label class="choice"><input type="checkbox" name="movie_type" value="short"> SNS用ショート</label>
+            <label class="choice"><input type="checkbox" name="movie_type" value="animation"> アニメーション</label>
+            <label class="choice choice--full"><input type="checkbox" name="movie_type" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">動画の用途・掲載先<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="movie_use" value="site"> 自社サイト</label>
+            <label class="choice"><input type="checkbox" name="movie_use" value="youtube"> YouTube</label>
+            <label class="choice"><input type="checkbox" name="movie_use" value="sns"> SNS</label>
+            <label class="choice"><input type="checkbox" name="movie_use" value="event"> 展示会・店頭</label>
+            <label class="choice"><input type="checkbox" name="movie_use" value="ad"> 広告</label>
+            <label class="choice"><input type="checkbox" name="movie_use" value="other"> その他</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">想定の長さ</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="movie_length" value="u30"> 〜30秒</label>
+            <label class="choice"><input type="radio" name="movie_length" value="30-60"> 30秒〜1分</label>
+            <label class="choice"><input type="radio" name="movie_length" value="1-3"> 1〜3分</label>
+            <label class="choice"><input type="radio" name="movie_length" value="o3"> 3分以上</label>
+            <label class="choice"><input type="radio" name="movie_length" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">本数</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="movie_count" value="1"> 1本</label>
+            <label class="choice"><input type="radio" name="movie_count" value="2-5"> 2〜5本</label>
+            <label class="choice"><input type="radio" name="movie_count" value="6+"> 6本以上</label>
+            <label class="choice"><input type="radio" name="movie_count" value="ongoing"> 継続的に</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">撮影の要否</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="movie_shoot" value="yes"> 撮影あり</label>
+            <label class="choice"><input type="radio" name="movie_shoot" value="material"> 素材支給のみ</label>
+            <label class="choice"><input type="radio" name="movie_shoot" value="animation"> アニメーションのみ</label>
+            <label class="choice"><input type="radio" name="movie_shoot" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">出演者・ナレーション<span class="opt-badge">複数選択可</span></label>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="movie_cast" value="actor"> 出演者あり</label>
+            <label class="choice"><input type="checkbox" name="movie_cast" value="narration"> ナレーション必要</label>
+            <label class="choice"><input type="checkbox" name="movie_cast" value="subtitle"> 字幕のみ</label>
+            <label class="choice"><input type="checkbox" name="movie_cast" value="tbd"> 未定</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">参考動画</label>
+          <input class="input" type="text" name="movie_reference" placeholder="参考にしたい動画のURL（複数ある場合は改行・カンマ区切りで）">
+        </div>
+        <div class="field">
+          <label class="field-label">素材の準備状況</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="movie_materials" value="ready"> 用意できる</label>
+            <label class="choice"><input type="radio" name="movie_materials" value="partial"> 一部必要</label>
+            <label class="choice"><input type="radio" name="movie_materials" value="all"> すべて依頼したい</label>
+          </div>
+        </div>
+      </div>
+      <!-- /詳細：動画 -->
+
+      <hr class="form-divider">
+
+      <!-- ===== STEP 3: ご連絡先（共通） ===== -->
+      <div class="form-section-head">
+        <span class="n">3</span>
+        <h3>ご連絡先</h3>
+      </div>
+
+      <div class="field">
+        <label class="field-label">お名前<span class="req-badge">必須</span></label>
+        <input class="input" type="text" name="name" required placeholder="山田 太郎">
+      </div>
+      <div class="field">
+        <label class="field-label">会社名・屋号<span class="opt-badge">任意</span></label>
+        <input class="input" type="text" name="company" placeholder="株式会社ミツクル / 個人事業主の方は屋号など">
+      </div>
+      <div class="field">
+        <label class="field-label">メールアドレス<span class="req-badge">必須</span></label>
+        <input class="input" type="email" name="email" required placeholder="example@mitsukuru.jp">
+      </div>
+      <div class="field">
+        <label class="field-label">電話番号<span class="opt-badge">任意</span></label>
+        <input class="input" type="tel" name="tel" placeholder="03-1234-5678">
+      </div>
+      <div class="field">
+        <label class="field-label">その他ご要望<span class="opt-badge">任意</span></label>
+        <textarea class="textarea" name="message" placeholder="ご質問・ご要望などがあればご記入ください。"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="choice choice--agree">
+          <input type="checkbox" name="agree" required>
+          <span>個人情報の取り扱いについて同意します。<a href="#">プライバシーポリシー</a>をご確認ください。</span>
+        </label>
+      </div>
+
+      <!-- 送信 -->
+      <div class="form-submit">
+        <button type="submit" class="btn-submit btn-submit--wide">
+          送信して提案を受け取る
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+        </button>
+        <p class="form-foot-note">ご入力は無料です。送信後、担当より提案・お見積もりをお送りします。</p>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <img src="assets/logo.png" alt="ミツクル">
+        <p>曖昧な要望から、最適なWeb制作パートナーを見つけるヒアリング型マッチングサービス。</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="index.html#challenges">特長</a></li>
+            <li><a href="index.html#make">作れるもの</a></li>
+            <li><a href="index.html#why">選ばれる理由</a></li>
+            <li><a href="index.html#how">使い方の流れ</a></li>
+            <li><a href="cases.html">事例</a></li>
+            <li><a href="index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-copy">© 2026 ミツクル</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

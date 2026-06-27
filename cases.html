@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制作事例｜ミツクル</title>
+<meta name="description" content="「なんとなく」から始まったご相談が、形になった例をご紹介します。コーポレートサイト・EC・予約システムなど、ミツクルの制作事例の一覧です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* ページ固有：制作事例カードの「準備中」プレースホルダー */
+  .case-card__ph {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #F2F6EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .case-card--soon .ba-label--before { color: #BBD295; }
+  .case-card--soon .ba-text--before,
+  .case-card--soon .ba-text--after { color: #C7CCBE; }
+  .case-card--soon .arrow-ico { color: #D5E0BF; }
+  .case-card--soon .case-card__meta { color: #C7CCBE; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER（グローバルナビ）============ -->
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/logo.png" alt="ミツクル — 見積りと制作依頼をワンストップで">
+    </a>
+
+    <nav class="gnav">
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html" class="is-active">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+
+    <div class="gnav-actions">
+      <a href="#" class="link-login">ログイン</a>
+      <a href="hearing.html" class="btn btn-primary">無料で始める</a>
+    </div>
+
+    <button type="button" class="gnav-burger" data-burger aria-label="メニューを開く" aria-expanded="false">
+      <span class="gnav-burger__box"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="gnav-mobile">
+    <nav>
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html" class="is-active">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+      <a href="#" class="is-login">ログイン</a>
+      <a href="hearing.html" class="is-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ページヘッダー（タイトル + パンくず）============ -->
+<section class="page-band">
+  <div class="page-band__inner">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">ホーム</a>
+      <span class="sep">›</span>
+      <span class="current">制作事例</span>
+    </nav>
+    <div class="eyebrow">CASE STUDIES</div>
+    <h1 class="page-band__title">制作事例</h1>
+    <p class="page-band__lead">「なんとなく」から始まったご相談が、形になった例をご紹介します。</p>
+  </div>
+</section>
+
+<!-- ============ 本文（タブ + カードグリッド）============ -->
+<section class="section section--white">
+  <div class="container">
+
+    <!-- カテゴリタブ -->
+    <div class="tabs" data-tabs>
+      <button type="button" class="tab is-active" data-tab="all">すべて</button>
+      <button type="button" class="tab" data-tab="corporate">コーポレート</button>
+      <button type="button" class="tab" data-tab="ec">EC</button>
+      <button type="button" class="tab" data-tab="lp">LP</button>
+      <button type="button" class="tab" data-tab="reservation">予約システム</button>
+      <button type="button" class="tab" data-tab="media">動画・写真</button>
+    </div>
+
+    <!-- カードグリッド -->
+    <div class="grid-auto" style="margin-top: 44px;">
+
+      <!-- 事例1（コーポレート）-->
+      <div class="card card--soft card--lift case-card">
+        <div class="case-card__img"><img src="assets/case-1.png" alt="ITサポート会社のコーポレートサイト画面"></div>
+        <div class="case-card__body">
+          <span class="pill-tag">コーポレートサイト</span>
+          <div class="ba-row">
+            <div class="ba-col">
+              <div class="ba-label ba-label--before">BEFORE</div>
+              <div class="ba-text ba-text--before">「サービス内容が伝わりにくい」</div>
+            </div>
+            <svg class="arrow-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CC766" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+            <div class="ba-col">
+              <div class="ba-label ba-label--after">AFTER</div>
+              <div class="ba-text ba-text--after">情報整理で問い合わせ増</div>
+            </div>
+          </div>
+          <div class="case-card__meta">ITサポート会社様</div>
+        </div>
+      </div>
+
+      <!-- 事例2（EC）-->
+      <div class="card card--soft card--lift case-card">
+        <div class="case-card__img"><img src="assets/case-2.png" alt="和菓子ECサイトの画面"></div>
+        <div class="case-card__body">
+          <span class="pill-tag">ECサイト</span>
+          <div class="ba-row">
+            <div class="ba-col">
+              <div class="ba-label ba-label--before">BEFORE</div>
+              <div class="ba-text ba-text--before">「商品が選びにくい」</div>
+            </div>
+            <svg class="arrow-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CC766" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+            <div class="ba-col">
+              <div class="ba-label ba-label--after">AFTER</div>
+              <div class="ba-text ba-text--after">導線整理で購入しやすく</div>
+            </div>
+          </div>
+          <div class="case-card__meta">和菓子メーカー様</div>
+        </div>
+      </div>
+
+      <!-- 事例3（予約システム）-->
+      <div class="card card--soft card--lift case-card">
+        <div class="case-card__img"><img src="assets/case-3.png" alt="レンタル予約システムの画面"></div>
+        <div class="case-card__body">
+          <span class="pill-tag">予約システム</span>
+          <div class="ba-row">
+            <div class="ba-col">
+              <div class="ba-label ba-label--before">BEFORE</div>
+              <div class="ba-text ba-text--before">「予約方法が複雑」</div>
+            </div>
+            <svg class="arrow-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9CC766" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+            <div class="ba-col">
+              <div class="ba-label ba-label--after">AFTER</div>
+              <div class="ba-text ba-text--after">予約導線がスムーズに</div>
+            </div>
+          </div>
+          <div class="case-card__meta">レンタル事業者様</div>
+        </div>
+      </div>
+
+      <!-- 事例4（プレースホルダー / LP）-->
+      <div class="card card--soft card--lift case-card case-card--soon">
+        <div class="case-card__ph">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#BDD49A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.8"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        </div>
+        <div class="case-card__body">
+          <span class="pill-tag">LP</span>
+          <div class="ba-row">
+            <div class="ba-col">
+              <div class="ba-label ba-label--before">BEFORE</div>
+              <div class="ba-text ba-text--before">準備中</div>
+            </div>
+            <svg class="arrow-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D5E0BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+            <div class="ba-col">
+              <div class="ba-label ba-label--after">AFTER</div>
+              <div class="ba-text ba-text--after">準備中</div>
+            </div>
+          </div>
+          <div class="case-card__meta">Coming soon</div>
+        </div>
+      </div>
+
+      <!-- 事例5（プレースホルダー / 動画・写真）-->
+      <div class="card card--soft card--lift case-card case-card--soon">
+        <div class="case-card__ph">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#BDD49A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.8"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        </div>
+        <div class="case-card__body">
+          <span class="pill-tag">動画・写真</span>
+          <div class="ba-row">
+            <div class="ba-col">
+              <div class="ba-label ba-label--before">BEFORE</div>
+              <div class="ba-text ba-text--before">準備中</div>
+            </div>
+            <svg class="arrow-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D5E0BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+            <div class="ba-col">
+              <div class="ba-label ba-label--after">AFTER</div>
+              <div class="ba-text ba-text--after">準備中</div>
+            </div>
+          </div>
+          <div class="case-card__meta">Coming soon</div>
+        </div>
+      </div>
+
+      <!-- 事例6（プレースホルダー / コーポレート）-->
+      <div class="card card--soft card--lift case-card case-card--soon">
+        <div class="case-card__ph">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#BDD49A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.8"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        </div>
+        <div class="case-card__body">
+          <span class="pill-tag">コーポレート</span>
+          <div class="ba-row">
+            <div class="ba-col">
+              <div class="ba-label ba-label--before">BEFORE</div>
+              <div class="ba-text ba-text--before">準備中</div>
+            </div>
+            <svg class="arrow-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D5E0BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+            <div class="ba-col">
+              <div class="ba-label ba-label--after">AFTER</div>
+              <div class="ba-text ba-text--after">準備中</div>
+            </div>
+          </div>
+          <div class="case-card__meta">Coming soon</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 末尾CTA ============ -->
+<section class="final-cta">
+  <span class="deco deco-1"></span>
+  <span class="deco deco-2"></span>
+  <span class="deco deco-3"></span>
+  <div class="final-cta__inner">
+    <h2>あなたの課題も、相談してみませんか？</h2>
+    <p class="final-cta__lead">3分のシート記入で、提案・見積もり・面談まで。<br>発注するかどうかは、話してから決めて大丈夫です。</p>
+    <a href="hearing.html" class="btn btn-white">無料で始める
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <img src="assets/logo.png" alt="ミツクル">
+        <p>曖昧な要望から、最適なWeb制作パートナーを見つけるヒアリング型マッチングサービス。</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="index.html#challenges">特長</a></li>
+            <li><a href="index.html#make">作れるもの</a></li>
+            <li><a href="index.html#why">選ばれる理由</a></li>
+            <li><a href="index.html#how">使い方の流れ</a></li>
+            <li><a href="cases.html">事例</a></li>
+            <li><a href="index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-copy">© 2026 ミツクル</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

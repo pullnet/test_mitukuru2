@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パートナー募集｜ミツクル — 案件とマッチング、営業不要で活躍できる。</title>
+<meta name="description" content="ミツクルと一緒に、お客様のアイデアを形にしませんか。ヒアリング済みの案件とマッチング、営業不要、柔軟な関わり方。デザイナー・ディレクター・広告運用・マーケターなど、パートナーを募集中。登録はすべて無料です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* モバイルナビのアクティブ表示 */
+  .gnav-mobile a.is-active { color: #5F9233; font-weight: 700; }
+
+  /* ===== セクション1：メリット 3点カード（このページ専用）===== */
+  .merit-card { text-align: left; }
+  .merit-card .icon-circle { margin-bottom: 20px; }
+  .merit-card h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+  .merit-card p { font-size: 14.5px; color: var(--muted); line-height: 1.9; margin: 0; }
+
+  /* ===== セクション2：登録の流れ：矢印に注釈テキスト ===== */
+  .flow-arrow-note {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #88936F;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* ===== セクション3：登録フォーム：中央寄せ＋幅制限 ===== */
+  .join-form { max-width: 640px; margin: 0 auto; }
+  .choice--full { grid-column: 1 / -1; }
+  .choice--agree { align-items: flex-start; margin-top: 6px; }
+  .choice--agree input { margin-top: 3px; }
+  .choice--agree a { color: var(--green-text); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid #C9E3A6; }
+  .btn-submit--wide { width: 100%; max-width: 360px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .form-foot-note { font-size: 12.5px; color: var(--muted-2); margin: 18px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER（グローバルナビ）============ -->
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/logo.png" alt="ミツクル — 見積りと制作依頼をワンストップで">
+    </a>
+
+    <nav class="gnav">
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html" class="is-active">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+
+    <div class="gnav-actions">
+      <a href="#" class="link-login">ログイン</a>
+      <a href="hearing.html" class="btn btn-primary">無料で始める</a>
+    </div>
+
+    <button type="button" class="gnav-burger" data-burger aria-label="メニューを開く" aria-expanded="false">
+      <span class="gnav-burger__box"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="gnav-mobile">
+    <nav>
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html" class="is-active">パートナー紹介</a>
+      <a href="videos.html">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+      <a href="#" class="is-login">ログイン</a>
+      <a href="hearing.html" class="is-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ページバンド（タイトル + パンくず）============ -->
+<section class="page-band">
+  <div class="page-band__inner">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">ホーム</a>
+      <span class="sep">&gt;</span>
+      <a href="partners.html">パートナー紹介</a>
+      <span class="sep">&gt;</span>
+      <span class="current">パートナー募集</span>
+    </nav>
+    <div class="eyebrow">JOIN US</div>
+    <h1 class="page-band__title">パートナー募集</h1>
+    <p class="page-band__lead">ミツクルと一緒に、お客様のアイデアを形にしませんか。</p>
+  </div>
+</section>
+
+<!-- ============ セクション1：メリット（3点カード）============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">MERIT</div>
+      <h2 class="section-title">パートナーになるメリット</h2>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="card card--lift merit-card">
+        <div class="icon-circle icon-circle--52">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg>
+        </div>
+        <h3>案件とマッチング</h3>
+        <p>あなたの得意に合った相談が届きます。</p>
+      </div>
+
+      <div class="card card--lift merit-card">
+        <div class="icon-circle icon-circle--52">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 L9 17 l-5 -5"></path></svg>
+        </div>
+        <h3>営業不要</h3>
+        <p>ヒアリング済みの案件から始められます。</p>
+      </div>
+
+      <div class="card card--lift merit-card">
+        <div class="icon-circle icon-circle--52">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 a9 9 0 1 0 9 9"></path><polyline points="12 7 12 12 15 14"></polyline></svg>
+        </div>
+        <h3>柔軟な関わり方</h3>
+        <p>稼働量や対応領域を選べます。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ セクション2：登録の流れ（2ステップ）============ -->
+<section class="section section--pale-soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">FLOW</div>
+      <h2 class="section-title">登録の流れ</h2>
+    </div>
+
+    <div class="flowgrid">
+      <div class="flowrow">
+
+        <div class="step">
+          <div class="step__head">
+            <div class="step__num">STEP 01</div>
+            <h3>基本情報を登録</h3>
+          </div>
+          <p>このページのフォームから、お名前や専門分野などをご入力ください。</p>
+        </div>
+
+        <div class="arrow" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+          <span class="flow-arrow-note">内容を確認し<br>承認のご連絡</span>
+        </div>
+
+        <div class="step">
+          <div class="step__head">
+            <div class="step__num">STEP 02</div>
+            <h3>詳細情報を登録</h3>
+          </div>
+          <p>承認後にお送りするフォームで詳細を登録。登録完了・活動スタートです。</p>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="flow-note">すべて無料でご登録いただけます。</p>
+  </div>
+</section>
+
+<!-- ============ セクション3：登録フォーム ============ -->
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">STEP 1 FORM</div>
+      <h2 class="section-title">基本情報の登録</h2>
+      <p class="lead">下記フォームよりご登録ください。担当より折り返しご連絡いたします。</p>
+    </div>
+
+    <form class="form-card join-form" data-demo>
+
+      <div class="field">
+        <label class="field-label">お名前<span class="req-badge">必須</span></label>
+        <input class="input" type="text" name="name" required placeholder="山田 太郎">
+      </div>
+
+      <div class="field">
+        <label class="field-label">メールアドレス<span class="req-badge">必須</span></label>
+        <input class="input" type="email" name="email" required placeholder="example@mitsukuru.jp">
+      </div>
+
+      <div class="field">
+        <label class="field-label">会社名・屋号<span class="opt-badge">任意</span></label>
+        <input class="input" type="text" name="company" placeholder="株式会社ミツクル / 個人事業主の方は屋号など">
+      </div>
+
+      <div class="field">
+        <label class="field-label">職種・専門分野<span class="opt-badge">複数選択可</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="role" value="designer"> デザイナー</label>
+          <label class="choice"><input type="checkbox" name="role" value="director"> ディレクター</label>
+          <label class="choice"><input type="checkbox" name="role" value="ec"> ECモール戦略</label>
+          <label class="choice"><input type="checkbox" name="role" value="ad"> 広告運用</label>
+          <label class="choice"><input type="checkbox" name="role" value="marketer"> マーケター</label>
+          <label class="choice"><input type="checkbox" name="role" value="influencer"> インフルエンサー</label>
+          <label class="choice"><input type="checkbox" name="role" value="video"> 映像制作</label>
+          <label class="choice"><input type="checkbox" name="role" value="ai"> AI</label>
+          <label class="choice choice--full"><input type="checkbox" name="role" value="other"> その他</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">実績・ポートフォリオURL<span class="opt-badge">任意</span></label>
+        <input class="input" type="url" name="portfolio" placeholder="https://">
+      </div>
+
+      <div class="field">
+        <label class="field-label">簡単な自己紹介<span class="opt-badge">任意</span></label>
+        <textarea class="textarea" name="intro" placeholder="得意分野やこれまでのご経験を、簡単にお書きください。"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="choice choice--agree">
+          <input type="checkbox" name="agree" required>
+          <span>個人情報の取り扱いについて同意します。<a href="#">プライバシーポリシー</a>をご確認ください。</span>
+        </label>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn-submit btn-submit--wide">
+          登録する
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+        </button>
+        <p class="form-foot-note">ご登録は無料です。送信後、担当より折り返しご連絡いたします。</p>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <img src="assets/logo.png" alt="ミツクル">
+        <p>曖昧な要望から、最適なWeb制作パートナーを見つけるヒアリング型マッチングサービス。</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="index.html#challenges">特長</a></li>
+            <li><a href="index.html#make">作れるもの</a></li>
+            <li><a href="index.html#why">選ばれる理由</a></li>
+            <li><a href="index.html#how">使い方の流れ</a></li>
+            <li><a href="cases.html">事例</a></li>
+            <li><a href="index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-copy">© 2026 ミツクル</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動画一覧｜ミツクル</title>
+<meta name="description" content="ミツクルの使い方やサービス紹介、活用のヒントを動画でご覧いただけます。サービス紹介・使い方・事例活用のカテゴリ別に動画コンテンツをまとめました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  /* page-local: duration badge overlaid on the thumbnail */
+  .video-card__badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.62);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .video-card { text-decoration: none; color: inherit; }
+  .tabs--left { justify-content: flex-start; margin-bottom: 44px; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER（グローバルナビ）============ -->
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href="index.html" class="site-header__logo">
+      <img src="assets/logo.png" alt="ミツクル — 見積りと制作依頼をワンストップで">
+    </a>
+
+    <nav class="gnav">
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html" class="is-active">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+    </nav>
+
+    <div class="gnav-actions">
+      <a href="#" class="link-login">ログイン</a>
+      <a href="hearing.html" class="btn btn-primary">無料で始める</a>
+    </div>
+
+    <button type="button" class="gnav-burger" data-burger aria-label="メニューを開く" aria-expanded="false">
+      <span class="gnav-burger__box"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="gnav-mobile">
+    <nav>
+      <a href="about.html">ミツクルとは</a>
+      <a href="cases.html">事例</a>
+      <a href="partners.html">パートナー紹介</a>
+      <a href="videos.html" class="is-active">動画</a>
+      <a href="index.html#faq">よくある質問</a>
+      <a href="#" class="is-login">ログイン</a>
+      <a href="hearing.html" class="is-cta">無料で始める</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ページバンド（タイトル + パンくず）============ -->
+<section class="page-band">
+  <div class="page-band__inner">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">ホーム</a>
+      <span class="sep">&gt;</span>
+      <span class="current">動画一覧</span>
+    </nav>
+    <div class="eyebrow">MOVIE</div>
+    <h1 class="page-band__title">動画一覧</h1>
+    <p class="page-band__lead">ミツクルの使い方やサービス紹介、活用のヒントを動画でご覧いただけます。</p>
+  </div>
+</section>
+
+<!-- ============ 本文（タブ + カードグリッド）============ -->
+<section class="section section--white">
+  <div class="container">
+
+    <!-- カテゴリタブ（表示のみ・すべて アクティブ）-->
+    <div class="tabs tabs--left" data-tabs>
+      <button type="button" class="tab is-active" data-tab="all">すべて</button>
+      <button type="button" class="tab" data-tab="service">サービス紹介</button>
+      <button type="button" class="tab" data-tab="howto">使い方</button>
+      <button type="button" class="tab" data-tab="case">事例・活用</button>
+    </div>
+
+    <!-- カードグリッド -->
+    <div class="video-grid">
+
+      <!-- カード1 -->
+      <a href="#" class="card card--lift video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#5C8A2E" aria-hidden="true"><path d="M8 5.5 L8 18.5 L19 12 Z"></path></svg>
+          </span>
+          <span class="video-card__badge">3:20</span>
+        </div>
+        <div class="video-card__body">
+          <span class="pill-tag">サービス紹介</span>
+          <h3 class="video-card__title">ミツクルとは？ 3分でわかるサービス紹介</h3>
+        </div>
+      </a>
+
+      <!-- カード2 -->
+      <a href="#" class="card card--lift video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#5C8A2E" aria-hidden="true"><path d="M8 5.5 L8 18.5 L19 12 Z"></path></svg>
+          </span>
+          <span class="video-card__badge">5:08</span>
+        </div>
+        <div class="video-card__body">
+          <span class="pill-tag">使い方</span>
+          <h3 class="video-card__title">ヒアリングシートの記入から発注までの流れ</h3>
+        </div>
+      </a>
+
+      <!-- カード3 -->
+      <a href="#" class="card card--lift video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#5C8A2E" aria-hidden="true"><path d="M8 5.5 L8 18.5 L19 12 Z"></path></svg>
+          </span>
+          <span class="video-card__badge">4:45</span>
+        </div>
+        <div class="video-card__body">
+          <span class="pill-tag">事例・活用</span>
+          <h3 class="video-card__title">採用サイトをリニューアルした企業の活用事例</h3>
+        </div>
+      </a>
+
+      <!-- カード4 -->
+      <a href="#" class="card card--lift video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#5C8A2E" aria-hidden="true"><path d="M8 5.5 L8 18.5 L19 12 Z"></path></svg>
+          </span>
+          <span class="video-card__badge">2:36</span>
+        </div>
+        <div class="video-card__body">
+          <span class="pill-tag">使い方</span>
+          <h3 class="video-card__title">見積もりの見方と費用の考え方を解説</h3>
+        </div>
+      </a>
+
+      <!-- カード5 -->
+      <a href="#" class="card card--lift video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#5C8A2E" aria-hidden="true"><path d="M8 5.5 L8 18.5 L19 12 Z"></path></svg>
+          </span>
+          <span class="video-card__badge">6:12</span>
+        </div>
+        <div class="video-card__body">
+          <span class="pill-tag">サービス紹介</span>
+          <h3 class="video-card__title">パートナー紹介のしくみと選ばれる理由</h3>
+        </div>
+      </a>
+
+      <!-- カード6 -->
+      <a href="#" class="card card--lift video-card">
+        <div class="video-card__thumb">
+          <span class="video-card__play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#5C8A2E" aria-hidden="true"><path d="M8 5.5 L8 18.5 L19 12 Z"></path></svg>
+          </span>
+          <span class="video-card__badge">3:58</span>
+        </div>
+        <div class="video-card__body">
+          <span class="pill-tag">事例・活用</span>
+          <h3 class="video-card__title">小さく試して改善する。LP運用の活用ヒント</h3>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="center-cta">
+      <a href="hearing.html" class="btn btn-grad">無料で始める
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <img src="assets/logo.png" alt="ミツクル">
+        <p>曖昧な要望から、最適なWeb制作パートナーを見つけるヒアリング型マッチングサービス。</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>サービス</h4>
+          <ul>
+            <li><a href="index.html#challenges">特長</a></li>
+            <li><a href="index.html#make">作れるもの</a></li>
+            <li><a href="index.html#why">選ばれる理由</a></li>
+            <li><a href="index.html#how">使い方の流れ</a></li>
+            <li><a href="cases.html">事例</a></li>
+            <li><a href="index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-copy">© 2026 ミツクル</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
